@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAXLETTER — Start your morning with your favorite newsletter, on paper</title>
+<meta name="description" content="Every morning at 7, your favorite newsletter arrives on a single sheet of paper. No screen, no notifications. Join the waitlist for the first paper editions.">
+<meta property="og:title" content="FAXLETTER — Your newsletter, on paper">
+<meta property="og:description" content="Start your morning with your favorite newsletter, on paper. A single sheet on your desk at 7 a.m.">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:url" content="https://getfaxletter.github.io/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://getfaxletter.github.io/">
+<meta property="og:image" content="https://getfaxletter.github.io/assets/images/morning-wide-1536.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAXLETTER — Your newsletter, on paper">
+<meta name="twitter:description" content="A single sheet on your desk at 7 a.m., printed from the newsletters you already read. Pre-launch waitlist.">
+<meta name="twitter:image" content="https://getfaxletter.github.io/assets/images/morning-wide-1536.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2318181B'/%3E%3Cpath d='M10 8h13v4h-9v4h7v4h-7v5h-4z' fill='%23FAF9F6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fax-serif.css">
+<link rel="stylesheet" href="fonts/fax-mono.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.5L19 6.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.6V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V4h10v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="3.5" y="8" width="17" height="8.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 13.5h10V21H7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4.4 16.2h2.6M6 13h9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3.6V8h4.4M9 12h7M9 15.5h7M9 19h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.2L16.4 4.4a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7L8.2 19 4 20z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m14.8 6.2 3 3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 6.5V5.4A1.4 1.4 0 0 0 13.6 4H5.4A1.4 1.4 0 0 0 4 5.4v8.2A1.4 1.4 0 0 0 5.4 15h1.1" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#waitlist">Skip to the waitlist</a>
+
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="brand" href="#top" aria-label="FAXLETTER, back to top">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg></span>
+      <span class="brand__word">FAXLETTER</span>
+      <span class="brand__sub">Analog morning edition</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#editions">Editions</a>
+      <a href="#waitlist">Waitlist</a>
+      <a href="#publishers">For publishers</a>
+    </nav>
+
+    <div class="nav__cta">
+      <a class="btn btn--dark btn--sm" href="#waitlist">Join the waitlist <svg class="ic ic--sm"><use href="#i-arrow"/></svg></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav__mobile" id="mobileMenu" hidden>
+    <a href="#how">How it works</a>
+    <a href="#editions">Editions</a>
+    <a href="#waitlist">Waitlist</a>
+    <a href="#publishers">For publishers</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Analog morning edition<span class="eyebrow__sep">/</span>07:00</p>
+
+        <h1 class="hero__title">
+          <span>Start your morning</span>
+          <span>with your favorite</span>
+          <span>newsletter, <em>on paper.</em></span>
+        </h1>
+
+        <p class="hero__lead">
+          Not an inbox. Not a notification.<br>
+          At seven, a single sheet is waiting on your desk — printed from the newsletters you already read.
+          Read it, clip the lines worth keeping, let the rest go.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--dark" href="#waitlist">Join the waitlist <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#editions">See sample editions</a>
+        </div>
+
+        <dl class="hero__facts">
+          <div><dt>Format</dt><dd>One 80mm sheet</dd></div>
+          <div><dt>Read</dt><dd>Under three minutes</dd></div>
+          <div><dt>Cost</dt><dd>Nothing yet</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__visual">
+        <div class="paper-stack" aria-hidden="true"></div>
+        <figure class="receipt-wrap">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="receipt" role="img" aria-label="Sample printed edition: Wednesday, 2 December 2026, seven a.m., a weather line, three news notes and a single quote, printed on thermal paper.">
+            <div class="r-head">
+              <div class="r-mark">FAXLETTER</div>
+              <div class="r-tag">MORNING EDITION · No. 042</div>
+              <div class="r-date"><span>02 DEC 2026</span><span>WEDNESDAY</span><span>07:00</span></div>
+            </div>
+
+            <div class="r-rule"></div>
+
+            <div class="r-weather">
+              <div class="r-weather__now">
+                <span class="r-weather__temp">41°</span>
+                <span class="r-weather__desc">Clear, high 52°<br>Air good · wind 6 mph</span>
+              </div>
+              <svg class="dotart" viewBox="0 0 168 84" aria-hidden="true">
+                <g fill="currentColor"><circle cx="69" cy="27" r="2.05"/><circle cx="99" cy="27" r="2.05"/><circle cx="75" cy="39" r="2.05"/><circle cx="93" cy="39" r="2.05"/><circle cx="45" cy="45" r="2.05"/><circle cx="75" cy="45" r="2.05"/><circle cx="81" cy="45" r="2.05"/><circle cx="87" cy="45" r="2.05"/><circle cx="93" cy="45" r="2.05"/><circle cx="123" cy="45" r="2.05"/><circle cx="51" cy="51" r="2.05"/><circle cx="63" cy="51" r="2.05"/><circle cx="69" cy="51" r="2.05"/><circle cx="75" cy="51" r="2.05"/><circle cx="81" cy="51" r="2.05"/><circle cx="87" cy="51" r="2.05"/><circle cx="93" cy="51" r="2.05"/><circle cx="99" cy="51" r="2.05"/><circle cx="105" cy="51" r="2.05"/><circle cx="117" cy="51" r="2.05"/><circle cx="57" cy="57" r="2.05"/><circle cx="63" cy="57" r="2.05"/><circle cx="69" cy="57" r="2.05"/><circle cx="75" cy="57" r="2.05"/><circle cx="81" cy="57" r="2.05"/><circle cx="87" cy="57" r="2.05"/><circle cx="93" cy="57" r="2.05"/><circle cx="99" cy="57" r="2.05"/><circle cx="105" cy="57" r="2.05"/><circle cx="111" cy="57" r="2.05"/><circle cx="57" cy="63" r="2.05"/><circle cx="63" cy="63" r="2.05"/><circle cx="69" cy="63" r="2.05"/><circle cx="75" cy="63" r="2.05"/><circle cx="81" cy="63" r="2.05"/><circle cx="87" cy="63" r="2.05"/><circle cx="93" cy="63" r="2.05"/><circle cx="99" cy="63" r="2.05"/><circle cx="105" cy="63" r="2.05"/><circle cx="111" cy="63" r="2.05"/><circle cx="33" cy="69" r="2.05"/><circle cx="45" cy="69" r="2.05"/><circle cx="51" cy="69" r="2.05"/><circle cx="57" cy="69" r="2.05"/><circle cx="63" cy="69" r="2.05"/><circle cx="69" cy="69" r="2.05"/><circle cx="75" cy="69" r="2.05"/><circle cx="81" cy="69" r="2.05"/><circle cx="87" cy="69" r="2.05"/><circle cx="93" cy="69" r="2.05"/><circle cx="99" cy="69" r="2.05"/><circle cx="105" cy="69" r="2.05"/><circle cx="111" cy="69" r="2.05"/><circle cx="117" cy="69" r="2.05"/><circle cx="123" cy="69" r="2.05"/><circle cx="135" cy="69" r="2.05"/><circle cx="51" cy="75" r="2.05"/><circle cx="57" cy="75" r="2.05"/><circle cx="63" cy="75" r="2.05"/><circle cx="69" cy="75" r="2.05"/><circle cx="75" cy="75" r="2.05"/><circle cx="81" cy="75" r="2.05"/><circle cx="87" cy="75" r="2.05"/><circle cx="93" cy="75" r="2.05"/><circle cx="99" cy="75" r="2.05"/><circle cx="105" cy="75" r="2.05"/><circle cx="111" cy="75" r="2.05"/><circle cx="117" cy="75" r="2.05"/><circle cx="3" cy="81" r="2.05"/><circle cx="9" cy="81" r="2.05"/><circle cx="15" cy="81" r="2.05"/><circle cx="21" cy="81" r="2.05"/><circle cx="27" cy="81" r="2.05"/><circle cx="33" cy="81" r="2.05"/><circle cx="39" cy="81" r="2.05"/><circle cx="45" cy="81" r="2.05"/><circle cx="51" cy="81" r="2.05"/><circle cx="57" cy="81" r="2.05"/><circle cx="63" cy="81" r="2.05"/><circle cx="69" cy="81" r="2.05"/><circle cx="75" cy="81" r="2.05"/><circle cx="81" cy="81" r="2.05"/><circle cx="87" cy="81" r="2.05"/><circle cx="93" cy="81" r="2.05"/><circle cx="99" cy="81" r="2.05"/><circle cx="105" cy="81" r="2.05"/><circle cx="111" cy="81" r="2.05"/><circle cx="117" cy="81" r="2.05"/><circle cx="123" cy="81" r="2.05"/><circle cx="129" cy="81" r="2.05"/><circle cx="135" cy="81" r="2.05"/><circle cx="141" cy="81" r="2.05"/><circle cx="147" cy="81" r="2.05"/><circle cx="153" cy="81" r="2.05"/><circle cx="159" cy="81" r="2.05"/><circle cx="165" cy="81" r="2.05"/></g>
+              </svg>
+            </div>
+
+            <div class="r-rule r-rule--dash"></div>
+
+            <div class="r-today">
+              <div class="r-kicker">TODAY</div>
+              <h2 class="r-headline">The sound of<br>rates turning</h2>
+              <p class="r-dek">The Fed held. What the market heard was not the number but the sentence after it.</p>
+            </div>
+
+            <div class="r-rule"></div>
+
+            <ol class="r-list">
+              <li><span>01</span><p>The dollar at 1.09. Fourth day in the same range.</p></li>
+              <li><span>02</span><p>Search ad prices adjust in January, quietly.</p></li>
+              <li><span>03</span><p>Rain after ten tonight. Keep the umbrella by the door.</p></li>
+            </ol>
+
+            <div class="r-rule r-rule--dash"></div>
+
+            <div class="r-quote">
+              <div class="r-kicker">One line to keep</div>
+              <p>“A morning that doesn’t hurry<br>makes the day a little longer.”</p>
+              <span class="r-quote__src">— The Bookseller’s Morning, sample edition</span>
+            </div>
+
+            <div class="r-rule"></div>
+
+            <div class="r-foot">
+              <div class="r-barcode" aria-hidden="true"></div>
+              <div class="r-foot__meta"><span>NO. 042 / 365</span><span>1 PAGE · SAMPLE</span></div>
+              <p class="r-foot__note">Sample print. Not an actual edition.</p>
+            </div>
+          </div>
+          <figcaption class="receipt-cap">Sample print · 80mm thermal paper · not actual size</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="hero__foot">
+      <span>Every morning at seven</span>
+      <span class="hero__footline" aria-hidden="true"></span>
+      <span>One sheet</span>
+      <span class="hero__footline" aria-hidden="true"></span>
+      <span>Three minutes</span>
+    </div>
+  </section>
+
+  <!-- ── MORNING (photograph band) ────────────────────────── -->
+  <section class="moment" aria-label="The morning sheet on a desk">
+    <div class="moment__pair">
+      <figure class="moment__shot moment__shot--wide">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/images/morning-wide-640.webp 640w, assets/images/morning-wide-960.webp 960w" sizes="100vw">
+          <source srcset="assets/images/morning-wide-960.webp 960w, assets/images/morning-wide-1536.webp 1536w" sizes="(max-width: 1100px) 100vw, 66vw">
+          <img src="assets/images/morning-wide-1536.webp" width="1536" height="1024"
+            alt="A printed strip of 80mm thermal paper lying on a sunlit oak desk beside a pair of brass reading glasses and a speckled ceramic cup."
+            loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="moment__shot moment__shot--tall">
+        <picture>
+          <source srcset="assets/images/paper-closeup-480.webp 480w, assets/images/paper-closeup-720.webp 720w, assets/images/paper-closeup-1122.webp 1122w" sizes="(max-width: 700px) 100vw, 34vw">
+          <img src="assets/images/paper-closeup-720.webp" width="1122" height="1402"
+            alt="Close-up of the printed sheet held by a small brass clip against a pale linen cloth."
+            loading="lazy" decoding="async">
+        </picture>
+      </figure>
+    </div>
+    <div class="wrap moment__cap">
+      <p class="moment__kicker">07:00 <span aria-hidden="true">·</span> Wednesday</p>
+      <p class="moment__line">The sheet is already on the desk.</p>
+      <p class="moment__meta">Sample still life · 80mm thermal paper</p>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ──────────────────────────────────────────── -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>PAPER, NOT PUSH</span><span>·</span><span>EVERY MORNING AT SEVEN</span><span>·</span><span>READ IT, CLIP IT, LET IT GO</span><span>·</span>
+      <span>PAPER, NOT PUSH</span><span>·</span><span>EVERY MORNING AT SEVEN</span><span>·</span><span>READ IT, CLIP IT, LET IT GO</span><span>·</span>
+      <span>PAPER, NOT PUSH</span><span>·</span><span>EVERY MORNING AT SEVEN</span><span>·</span><span>READ IT, CLIP IT, LET IT GO</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- ── HOW ──────────────────────────────────────────────── -->
+  <section class="how section" id="how">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>How it works</p>
+        <div class="sec-head__row">
+          <h2 class="sec-title">Nothing<br>to open.</h2>
+          <p class="sec-lead">The first hour of the day without a screen.<br>Letters arrive overnight and are folded into one page, already printed when you sit down.</p>
+        </div>
+      </header>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step__top"><span class="step__no">01</span><svg class="ic step__ic"><use href="#i-pen"/></svg></div>
+          <h3>By night, the letters arrive</h3>
+          <p>Drafts from partner newsletters and independent writers are trimmed to a single page. Edited to fit, never rewritten.</p>
+        </li>
+        <li class="step">
+          <div class="step__top"><span class="step__no">02</span><svg class="ic step__ic"><use href="#i-printer"/></svg></div>
+          <h3>At seven, it prints itself</h3>
+          <p>Plug it in once. No app to open, no button to press, no screen in reach. <span class="muted">(The device is still in the works.)</span></p>
+        </li>
+        <li class="step">
+          <div class="step__top"><span class="step__no">03</span><svg class="ic step__ic"><use href="#i-paper"/></svg></div>
+          <h3>One page on the desk</h3>
+          <p>Read it with coffee, clip the line worth keeping, let the rest go. Nothing piles up waiting to be cleared.</p>
+        </li>
+      </ol>
+
+      <div class="sheet">
+        <figure class="sheet__fig">
+          <picture>
+            <source srcset="assets/images/flatlay-480.webp 480w, assets/images/flatlay-720.webp 720w, assets/images/flatlay-1122.webp 1122w" sizes="(max-width: 900px) 88vw, 400px">
+            <img src="assets/images/flatlay-720.webp" width="1122" height="1402"
+              alt="The printed strip torn at the bottom, held by a small brass clip, with a pair of brass scissors beside it on a sunlit oak table."
+              loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Clipped, not stapled — 80mm thermal</figcaption>
+        </figure>
+        <div class="sheet__copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>The sheet itself</p>
+          <p class="sheet__line">One page. Printed once.<br><em>Then it just sits there.</em></p>
+          <p class="sheet__body">No app to open and no archive to keep. If a line matters, clip it or write it down; the rest goes out with the recycling. Paper that fades is paper you finish reading.</p>
+          <dl class="sheet__spec">
+            <div><dt>Stock</dt><dd>80mm thermal</dd></div>
+            <div><dt>Read</dt><dd>Under three minutes</dd></div>
+            <div><dt>Keeps</dt><dd>A few months</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <p class="how__note">
+        <svg class="ic ic--sm"><use href="#i-clock"/></svg>
+        The waitlist is open without a device. Launch dates and device details go out in the order people joined.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── EDITIONS (Pinterest masonry) ─────────────────────── -->
+  <section class="editions section" id="editions">
+    <div class="wrap">
+      <header class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Sample editions</p>
+          <h2 class="sec-title">Mornings you<br>can subscribe to.</h2>
+        </div>
+        <div class="sec-head__aside">
+          <p class="sec-lead">Each edition is printed from a partner newsletter or an independent writer, one page at a time.<br>The six below are <strong>samples</strong> — they show the shape, not the final lineup.</p>
+          <p class="sec-note">Real editions go up here as partnerships are confirmed.</p>
+        </div>
+      </header>
+
+      <div class="feed" id="feed">
+        <!-- 01 -->
+        <article class="pin" data-theme="cobalt">
+          <div class="pin__cover">
+            <div class="cov cov--numbers">
+              <div class="cov__label">Markets / Tech</div>
+              <div class="num-row"><span>4.25</span><i>Fed funds</i></div>
+              <div class="num-row"><span>1.09</span><i>EUR / USD</i></div>
+              <div class="num-row"><span>2.6</span><i>CPI, y/y</i></div>
+              <div class="cov__foot">Three numbers, one reading</div>
+            </div>
+          </div>
+          <div class="pin__body">
+            <p class="pin__kicker">Markets &amp; tech <span class="pin__ex">Sample</span></p>
+            <h3 class="pin__title">Three numbers, one page</h3>
+            <p class="pin__desc">Rates, the dollar and one more figure. The morning brief that leaves the noise out.</p>
+            <div class="pin__tags"><span>#markets</span><span>#tech</span><span>#2min</span></div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="pin" data-theme="forest">
+          <div class="pin__cover">
+            <div class="cov cov--essay">
+              <div class="cov__label">Essay / Books</div>
+              <p class="cov__quote">“For thirty minutes<br>before I unlock<br>the door, it was mine.”</p>
+              <div class="cov__who">The bookseller’s morning · No. 04</div>
+              <div class="cov__rule"></div>
+            </div>
+          </div>
+          <div class="pin__body">
+            <p class="pin__kicker">Independent bookshop essay <span class="pin__ex">Sample</span></p>
+            <h3 class="pin__title">The bookseller’s morning</h3>
+            <p class="pin__desc">One book, yesterday’s customer, today’s delivery. A serial that arrives folded.</p>
+            <div class="pin__tags"><span>#essay</span><span>#books</span><span>#serial</span></div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="pin" data-theme="sand">
+          <div class="pin__cover">
+            <div class="cov cov--weather">
+              <div class="cov__label">Weather / Daily</div>
+              <div class="sun" aria-hidden="true"></div>
+              <div class="cov__temp">41<span>°</span></div>
+              <div class="cov__line">Clear · high 52° · air good</div>
+              <div class="cov__bottom"><span>Umbrella</span><span>Not today</span></div>
+            </div>
+          </div>
+          <div class="pin__body">
+            <p class="pin__kicker">Weather &amp; daily <span class="pin__ex">Sample</span></p>
+            <h3 class="pin__title">Will I need an umbrella?</h3>
+            <p class="pin__desc">What to wear, whether to carry an umbrella, and one short line about the day.</p>
+            <div class="pin__tags"><span>#weather</span><span>#daily</span><span>#1min</span></div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="pin" data-theme="ink">
+          <div class="pin__cover">
+            <div class="cov cov--store">
+              <div class="cov__label">For cafés &amp; shops</div>
+              <div class="cov__grid" aria-hidden="true"></div>
+              <div class="cov__time">05:00</div>
+              <div class="cov__clock">Five minutes before open, on the counter</div>
+              <div class="cov__mono">- high 52° / patio open<br>- oat flat white 38% → 42% est.<br>- 12:00 — four tables booked</div>
+            </div>
+          </div>
+          <div class="pin__body">
+            <p class="pin__kicker">For cafés &amp; shops <span class="pin__ex">Sample</span></p>
+            <h3 class="pin__title">Five minutes before open</h3>
+            <p class="pin__desc">Today’s weather, covers and yesterday’s numbers, printed for the counter.</p>
+            <div class="pin__tags"><span>#cafés</span><span>#retail</span><span>#b2b</span></div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="pin" data-theme="paper">
+          <div class="pin__cover">
+            <div class="cov cov--comic">
+              <div class="cov__label">Comics / Serial</div>
+              <div class="panels" aria-hidden="true">
+                <div class="panel panel--1"><span class="p-dot"></span><span class="p-lines"></span></div>
+                <div class="panel panel--2"><span class="p-cup"></span></div>
+                <div class="panel panel--3"><span class="p-bubble"></span><span class="p-lines"></span></div>
+                <div class="panel panel--4"><span class="p-sun"></span><span class="p-lines p-lines--w"></span></div>
+              </div>
+              <div class="cov__foot">One strip, every morning</div>
+            </div>
+          </div>
+          <div class="pin__body">
+            <p class="pin__kicker">Creator comic <span class="pin__ex">Sample</span></p>
+            <h3 class="pin__title">A four-panel morning</h3>
+            <p class="pin__desc">A daily strip, serialized like the funny pages. Keep them all and you have a book.</p>
+            <div class="pin__tags"><span>#comics</span><span>#serial</span><span>#daily</span></div>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="pin" data-theme="forest">
+          <div class="pin__cover">
+            <div class="cov cov--music">
+              <div class="cov__label">Music / One track</div>
+              <div class="vinyl" aria-hidden="true"><span></span></div>
+              <div class="cov__track">A1. One track for breakfast</div>
+              <div class="cov__meta">Side A · 03:42 · 33⅓</div>
+            </div>
+          </div>
+          <div class="pin__body">
+            <p class="pin__kicker">Music &amp; records <span class="pin__ex">Sample</span></p>
+            <h3 class="pin__title">One track for breakfast</h3>
+            <p class="pin__desc">One song instead of a playlist, with a line from the person who picked it.</p>
+            <div class="pin__tags"><span>#music</span><span>#one-track</span><span>#records</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="feed__more">
+        <p>The seventh edition is being made with a partner newsletter.</p>
+        <a class="link-arrow" href="#publishers">Publish a paper edition <svg class="ic ic--sm"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WAITLIST ─────────────────────────────────────────── -->
+  <section class="apply section" id="waitlist">
+    <div class="wrap apply__grid">
+      <div class="apply__intro">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Waitlist</p>
+        <h2 class="sec-title">Get the<br>first editions.</h2>
+        <p class="sec-lead">
+          We are taking names before launch.<br>
+          No payment now — we write to you, in order, when the press is ready.
+        </p>
+
+        <ul class="apply__list">
+          <li><svg class="ic ic--sm"><use href="#i-check"/></svg><span>Choose your hour and the editions you want</span></li>
+          <li><svg class="ic ic--sm"><use href="#i-check"/></svg><span>Hear about the device and pricing first</span></li>
+          <li><svg class="ic ic--sm"><use href="#i-check"/></svg><span>Your answer on price is what we set it from</span></li>
+        </ul>
+
+        <div class="apply__stamp" aria-hidden="true">
+          <span>Pre-launch</span><span class="apply__stamp-line"></span><span>No payment</span>
+        </div>
+      </div>
+
+      <div class="apply__formwrap">
+        <form class="form" id="applyForm" novalidate>
+          <div class="form__head">
+            <span class="form__no">Waitlist</span>
+            <span class="form__hint">about a minute</span>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field__legend"><span class="field__no">01</span>When should it arrive?</legend>
+            <p class="field__help">Weekdays. Weekends keep the same hour.</p>
+            <div class="chips" role="radiogroup" aria-label="Delivery time">
+              <label class="chip"><input type="radio" name="time" value="06:30"><span>06:30</span></label>
+              <label class="chip"><input type="radio" name="time" value="07:00" checked><span>07:00</span></label>
+              <label class="chip"><input type="radio" name="time" value="07:30"><span>07:30</span></label>
+              <label class="chip"><input type="radio" name="time" value="08:00"><span>08:00</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field" id="editionField">
+            <legend class="field__legend"><span class="field__no">02</span>What do you read?</legend>
+            <p class="field__help">Choose up to three.</p>
+            <div class="chips chips--wrap" role="group" aria-label="Categories you read">
+              <label class="chip"><input type="checkbox" name="edition" value="Markets & tech"><span>Markets &amp; tech</span></label>
+              <label class="chip"><input type="checkbox" name="edition" value="Books & essays"><span>Books &amp; essays</span></label>
+              <label class="chip"><input type="checkbox" name="edition" value="Weather & daily"><span>Weather &amp; daily</span></label>
+              <label class="chip"><input type="checkbox" name="edition" value="Cafés & shops"><span>Cafés &amp; shops</span></label>
+              <label class="chip"><input type="checkbox" name="edition" value="Comics"><span>Comics</span></label>
+              <label class="chip"><input type="checkbox" name="edition" value="Music & records"><span>Music &amp; records</span></label>
+            </div>
+            <input class="input input--sub" id="newsletters" name="newsletters" type="text"
+              placeholder="Which ones? (optional) — e.g. The Browser, Stratechery">
+            <p class="field__err" id="editionErr" hidden>Pick at least one category.</p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field__legend"><span class="field__no">03</span>I’m joining as</legend>
+            <div class="options">
+              <label class="opt"><input type="radio" name="role" value="A reader" checked>
+                <span class="opt__body"><strong>A reader</strong><em>I want the newsletters I already read, on paper.</em></span><span class="opt__mark" aria-hidden="true"></span></label>
+              <label class="opt"><input type="radio" name="role" value="A writer or publisher">
+                <span class="opt__body"><strong>A writer or publisher</strong><em>I want a paper edition for my subscribers.</em></span><span class="opt__mark" aria-hidden="true"></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field__legend"><span class="field__no">04</span>What feels fair per month?</legend>
+            <p class="field__help">Paper, printing and postage included. Nothing has been set yet.</p>
+            <div class="options options--grid">
+              <label class="opt opt--sm"><input type="radio" name="price" value="Under $5"><span class="opt__body"><strong>Under $5</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+              <label class="opt opt--sm"><input type="radio" name="price" value="$5–9" checked><span class="opt__body"><strong>$5–9</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+              <label class="opt opt--sm"><input type="radio" name="price" value="$10–14"><span class="opt__body"><strong>$10–14</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+              <label class="opt opt--sm"><input type="radio" name="price" value="$15 or more"><span class="opt__body"><strong>$15 or more</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+              <label class="opt opt--sm opt--wide"><input type="radio" name="price" value="Not sure yet"><span class="opt__body"><strong>Not sure yet</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__legend" for="email"><span class="field__no">05</span>Where do we write to you?</label>
+            <p class="field__help">One email. We only use it for the launch.</p>
+            <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="emailHelp">
+            <p class="field__err" id="emailErr" hidden>Please enter a valid email address.</p>
+            <div class="field__split">
+              <label class="sr-only" for="country">Country</label>
+              <select class="input input--select" id="country" name="country">
+                <option>United States</option>
+                <option>Canada</option>
+                <option>United Kingdom</option>
+                <option>Ireland</option>
+                <option>Germany</option>
+                <option>Netherlands</option>
+                <option>Australia</option>
+                <option>New Zealand</option>
+                <option>Japan</option>
+                <option>South Korea</option>
+                <option>Other</option>
+              </select>
+              <label class="sr-only" for="name">Name, optional</label>
+              <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="First name (optional)">
+            </div>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" name="consent">
+            <span class="consent__box" aria-hidden="true"><svg class="ic ic--sm"><use href="#i-check"/></svg></span>
+            <span class="consent__text">Email me about the launch and my place on the list. <em>(required)</em></span>
+          </label>
+          <p class="field__err" id="consentErr" hidden>Please tick the box so we can write to you.</p>
+
+          <button class="btn btn--dark btn--block" type="submit">Join the waitlist <svg class="ic"><use href="#i-arrow"/></svg></button>
+
+          <p class="form__foot">
+            Pre-launch. No payment, no device shipped yet — we hold your email only to write when the first editions are ready.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PUBLISHERS ───────────────────────────────────────── -->
+  <section class="partner section" id="publishers">
+    <div class="wrap partner__grid">
+      <div class="partner__copy">
+        <p class="eyebrow eyebrow--light"><span class="dot" aria-hidden="true"></span>For publishers &amp; writers</p>
+        <h2 class="partner__title">Your newsletter,<br>on paper.</h2>
+        <p class="partner__lead">
+          If you write on Substack, Ghost or Beehiiv, a printed edition is another tier —<br>
+          a way to be paid for work you have already made.
+        </p>
+
+        <ul class="partner__list">
+          <li><span>01</span><div><strong>We edit, minimally</strong><p>Your draft, trimmed to one page. Nothing rewritten, nothing invented.</p></div></li>
+          <li><span>02</span><div><strong>We print and post</strong><p>Paper, printing, postage, the device and the support line are ours.</p></div></li>
+          <li><span>03</span><div><strong>You keep a revenue share</strong><p>Subscribers are counted per edition and reported back to you.</p></div></li>
+        </ul>
+
+        <p class="partner__note">Before any contract, we print a sample of your first edition and post it to you.</p>
+      </div>
+
+      <div class="partner__formwrap">
+        <form class="form form--dark" id="partnerForm" novalidate>
+          <div class="form__head">
+            <span class="form__no">Publishers</span>
+            <span class="form__hint">reply within 3 working days</span>
+          </div>
+
+          <div class="field">
+            <label class="field__legend" for="pMedia"><span class="field__no">01</span>Publication or name</label>
+            <input class="input" id="pMedia" name="media" type="text" placeholder="e.g. The Long Read / Jane Doe">
+          </div>
+          <div class="field">
+            <label class="field__legend" for="pContact"><span class="field__no">02</span>Email</label>
+            <input class="input" id="pContact" name="pcontact" type="email" placeholder="you@yourletter.com">
+          </div>
+          <div class="field">
+            <label class="field__legend" for="pLink"><span class="field__no">03</span>Link <span class="field__opt">(optional)</span></label>
+            <input class="input" id="pLink" name="link" type="url" placeholder="Your newsletter or portfolio">
+          </div>
+          <div class="field">
+            <label class="field__legend" for="pNote"><span class="field__no">04</span>One line about it</label>
+            <textarea class="input input--area" id="pNote" name="note" rows="3" placeholder="What do you write, and for how many readers?"></textarea>
+          </div>
+
+          <p class="field__err" id="partnerErr" hidden>Please add your publication and a valid email.</p>
+          <button class="btn btn--light btn--block" type="submit">Send the note <svg class="ic"><use href="#i-arrow"/></svg></button>
+          <p class="form__foot form__foot--dark">We read every note and reply within three working days.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ──────────────────────────────────────────────── -->
+  <section class="faq section" id="faq">
+    <div class="wrap faq__grid">
+      <header class="faq__head">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Before you join</p>
+        <h2 class="sec-title">Fair<br>questions.</h2>
+        <p class="sec-lead">Some things aren’t settled before launch.<br>We’ve only written down what we know.</p>
+      </header>
+
+      <div class="faq__list">
+        <details class="qa" open>
+          <summary><span>Do I need a printer to join?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__body"><p>No. The waitlist is open without one. When the device and its price are settled, the first people on the list hear first — in the order they joined.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span>How does the paper actually arrive?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__body"><p>A small thermal printer sits on your desk and prints one page each morning. Power and Wi-Fi, nothing else — no phone line, no app to open. The device is still in development.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span>Who writes the editions?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__body"><p>Not us. Each edition is printed from a partner newsletter or an independent writer, edited to fit one page. That is why the voice changes from edition to edition.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span>How much will it cost?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__body"><p>Not set. We are working it out from paper, postage and device costs, and from what people on the waitlist say feels fair. Nothing is charged now.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span>Will the print last?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__body"><p>Thermal paper fades over a few months. Think of it as a morning sheet to read and clip, not an archive to keep for years.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span>Which countries?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__body"><p>We are starting in the US and confirming the next countries with the first group on the list. The form asks where you are so we can plan postage honestly.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <p class="foot__word">FAXLETTER</p>
+      <p class="foot__tag">Every morning, your newsletter arrives on paper.</p>
+    </div>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="#editions">Editions</a>
+      <a href="#waitlist">Waitlist</a>
+      <a href="#publishers">For publishers</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="foot__meta">
+      <p>© 2026 FAXLETTER</p>
+      <p>Pre-launch. No payments are taken.</p>
+    </div>
+  </div>
+  <div class="wrap foot__bottom">
+    <span>New York / Seoul</span>
+    <span>07:00</span>
+    <span>Paper, not push</span>
+  </div>
+</footer>
+
+<!-- ── MODAL ──────────────────────────────────────────────── -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" type="button" aria-label="Close" data-close><svg class="ic"><use href="#i-close"/></svg></button>
+    <p class="modal__kicker" id="modalKicker">Waitlist</p>
+    <h2 class="modal__title" id="modalTitle">Here’s what we saved.</h2>
+    <div class="modal__summary" id="modalSummary"></div>
+    <p class="modal__note" id="modalNote">Pre-launch. We take no payment and ship no device yet.</p>
+    <div class="modal__actions">
+      <button class="btn btn--dark" type="button" id="copyBtn"><svg class="ic ic--sm"><use href="#i-copy"/></svg> Copy</button>
+      <button class="btn btn--ghost" type="button" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
