@@ -9,8 +9,8 @@
 <meta property="og:description" content="Start your morning with your favorite newsletter, on paper. A single sheet on your desk at 7 a.m.">
 <meta name="theme-color" content="#FAF9F6">
 <meta property="og:url" content="https://getfaxletter.github.io/">
-<meta property="og:type" content="website">
 <link rel="canonical" href="https://getfaxletter.github.io/">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://getfaxletter.github.io/assets/images/morning-wide-1536.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FAXLETTER — Your newsletter, on paper">
@@ -88,15 +88,29 @@
           Read it, clip the lines worth keeping, let the rest go.
         </p>
 
+        <div class="hero__price">
+          <p class="hero__price-label">Nothing is for sale yet. Before I build it, one question — what would you actually pay?</p>
+          <div class="price-pick" role="group" aria-label="What would you pay per month? Both buttons open the same waitlist.">
+            <a class="price-btn" href="#waitlist" data-price="$5–9" data-source="waitlist-5">
+              <span class="price-btn__row"><span class="price-btn__amt">$5</span><span class="price-btn__per">/mo</span></span>
+              <span class="price-btn__tag">the small habit</span>
+            </a>
+            <a class="price-btn" href="#waitlist" data-price="$15 or more" data-source="waitlist-15">
+              <span class="price-btn__row"><span class="price-btn__amt">$15</span><span class="price-btn__per">/mo</span></span>
+              <span class="price-btn__tag">the luxury</span>
+            </a>
+          </div>
+          <p class="hero__price-note">Pick the one you’d actually pay — it’s saved with your email. No card, no charge.</p>
+        </div>
+
         <div class="hero__actions">
-          <a class="btn btn--dark" href="#waitlist">Join the waitlist <svg class="ic"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--ghost" href="#editions">See sample editions</a>
         </div>
 
         <dl class="hero__facts">
           <div><dt>Format</dt><dd>One 80mm sheet</dd></div>
           <div><dt>Read</dt><dd>Under three minutes</dd></div>
-          <div><dt>Cost</dt><dd>Nothing yet</dd></div>
+          <div><dt>Price</dt><dd>Not set yet</dd></div>
         </dl>
       </div>
 
@@ -413,6 +427,20 @@
           No payment now — we write to you, in order, when the press is ready.
         </p>
 
+        <div class="price-pick price-pick--apply" role="group" aria-label="What would you pay per month?">
+          <p class="price-pick__label">What would you pay? Pick one — it fills in question 04 below.</p>
+          <div class="price-pick__row">
+            <a class="price-btn price-btn--sm" href="#applyForm" data-price="$5–9" data-source="waitlist-5">
+              <span class="price-btn__row"><span class="price-btn__amt">$5</span><span class="price-btn__per">/mo</span></span>
+              <span class="price-btn__tag">the small habit</span>
+            </a>
+            <a class="price-btn price-btn--sm" href="#applyForm" data-price="$15 or more" data-source="waitlist-15">
+              <span class="price-btn__row"><span class="price-btn__amt">$15</span><span class="price-btn__per">/mo</span></span>
+              <span class="price-btn__tag">the luxury</span>
+            </a>
+          </div>
+        </div>
+
         <ul class="apply__list">
           <li><svg class="ic ic--sm"><use href="#i-check"/></svg><span>Choose your hour and the editions you want</span></li>
           <li><svg class="ic ic--sm"><use href="#i-check"/></svg><span>Hear about the device and pricing first</span></li>
@@ -473,11 +501,12 @@
             <p class="field__help">Paper, printing and postage included. Nothing has been set yet.</p>
             <div class="options options--grid">
               <label class="opt opt--sm"><input type="radio" name="price" value="Under $5"><span class="opt__body"><strong>Under $5</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
-              <label class="opt opt--sm"><input type="radio" name="price" value="$5–9" checked><span class="opt__body"><strong>$5–9</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+              <label class="opt opt--sm"><input type="radio" name="price" value="$5–9"><span class="opt__body"><strong>$5–9</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
               <label class="opt opt--sm"><input type="radio" name="price" value="$10–14"><span class="opt__body"><strong>$10–14</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
               <label class="opt opt--sm"><input type="radio" name="price" value="$15 or more"><span class="opt__body"><strong>$15 or more</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
               <label class="opt opt--sm opt--wide"><input type="radio" name="price" value="Not sure yet"><span class="opt__body"><strong>Not sure yet</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
             </div>
+            <p class="field__help price-echo" id="priceEcho" aria-live="polite" hidden></p>
           </fieldset>
 
           <div class="field">

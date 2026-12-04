@@ -260,6 +260,44 @@ async function sendToGoogleForm(entries, data) {
 /* ---------------- waitlist ---------------- */
 const applyForm = $("#applyForm");
 
+/* price pick: $5 / $15 buttons choose the price band and tag the source */
+let waitlistSource = "waitlist";
+const priceBtns = $$(".price-btn");
+const priceEcho = $("#priceEcho");
+const PRICE_LABEL = { "$5–9": "$5 / mo", "$15 or more": "$15 / mo" };
+
+function paintPriceChoice(source) {
+  priceBtns.forEach((b) => {
+    const on = source !== "waitlist" && b.dataset.source === source;
+    b.classList.toggle("is-on", on);
+    if (on) b.setAttribute("aria-current", "true");
+    else b.removeAttribute("aria-current");
+  });
+}
+
+if (applyForm && priceBtns.length) {
+  priceBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const value = btn.dataset.price;
+      const radio = $$('input[name="price"]', applyForm).find((r) => r.value === value);
+      if (radio) radio.checked = true;
+      waitlistSource = btn.dataset.source || "waitlist";
+      paintPriceChoice(waitlistSource);
+      if (priceEcho) {
+        priceEcho.hidden = false;
+        priceEcho.textContent = `You picked ${
+          PRICE_LABEL[value] || value
+        } — question 04 is filled in. Nothing is charged.`;
+      }
+    });
+  });
+
+  applyForm.addEventListener("change", (e) => {
+    if (e.target.name !== "price" || !priceEcho || priceEcho.hidden) return;
+    priceEcho.textContent = `Saved as “${e.target.value}”. Nothing is charged.`;
+  });
+}
+
 if (applyForm) {
   const email = $("#email");
   const emailErr = $("#emailErr");
@@ -304,17 +342,19 @@ if (applyForm) {
       return;
     }
 
+    const priceEl = $('input[name="price"]:checked', applyForm);
+
     const data = {
       time: $('input[name="time"]:checked', applyForm).value,
       editions,
       newsletters: $("#newsletters").value.trim(),
       role: $('input[name="role"]:checked', applyForm).value,
-      price: $('input[name="price"]:checked', applyForm).value,
+      price: priceEl ? priceEl.value : "",
       email: email.value.trim(),
       country: $("#country").value,
       name: $("#name").value.trim(),
       consent: "Yes",
-      source: "waitlist",
+      source: waitlistSource,
       submittedAt: new Date().toISOString(),
     };
 
@@ -354,6 +394,9 @@ if (applyForm) {
 
     applyForm.reset();
     editionErr.hidden = true;
+    waitlistSource = "waitlist";
+    paintPriceChoice(waitlistSource);
+    if (priceEcho) priceEcho.hidden = true;
   });
 }
 
