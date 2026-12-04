@@ -2860,7 +2860,7 @@ html[lang="ko"] .sheet__line em {
   }
 
   .moment__shot--tall img {
-    object-position: 50% 8%;
+    object-position: 50% 0%;
     height: 64vw;
   }
 
