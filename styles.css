@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "Wanted Sans";
-  src: url("WantedSansVariable.woff2") format("woff2");
+  src: url("assets/fonts/WantedSansVariable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -1026,11 +1026,11 @@ main[id] {
 }
 
 .moment__shot--wide img {
-  object-position: 46% 62%;
+  object-position: 50% 46%;
 }
 
 .moment__shot--tall img {
-  object-position: 50% 46%;
+  object-position: 50% 6%;
 }
 
 .moment:hover .moment__shot img {
@@ -2856,11 +2856,11 @@ html[lang="ko"] .sheet__line em {
   }
 
   .moment__shot--wide img {
-    object-position: 52% 60%;
+    object-position: 50% 46%;
   }
 
   .moment__shot--tall img {
-    object-position: 50% 40%;
+    object-position: 50% 8%;
     height: 64vw;
   }
 
