@@ -3144,3 +3144,114 @@ html[lang="ko"] .sheet__line em {
     transform: none;
   }
 }
+
+/* =========================================================
+   A4 sample sheets & topic index (2026-12-05)
+   ========================================================= */
+.sheet-card {
+  position: relative;
+  margin: 0;
+  width: min(376px, 96%);
+  transform: rotate(-1.1deg);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sheet-card:hover {
+  transform: rotate(-0.3deg) translateY(-3px);
+}
+.sheet-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid rgba(24, 24, 27, 0.16);
+  box-shadow: 0 1px 0 rgba(24, 24, 27, 0.05), 0 34px 60px -34px rgba(24, 24, 27, 0.42),
+    0 2px 0 rgba(255, 255, 255, 0.6) inset;
+}
+.sheet-card__tag {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  z-index: 2;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  padding: 4px 8px;
+}
+.sheet-card figcaption {
+  margin-top: 16px;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--muted-2);
+}
+
+.pin--sheet .pin__cover {
+  height: auto !important;
+  background: #fff;
+  padding: 14px 14px 0;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.08);
+}
+.pin--sheet .pin__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  box-shadow: 0 12px 26px -20px rgba(24, 24, 27, 0.5);
+}
+
+.topics {
+  margin-top: clamp(26px, 4vw, 40px);
+  padding-top: clamp(20px, 3vw, 30px);
+  border-top: 1px solid var(--line);
+}
+.topics__label {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.topics__list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+.topics__list strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.topics__list span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .sheet-card {
+    transform: rotate(-0.8deg);
+    width: min(392px, 94%);
+  }
+  .sheet-card figcaption {
+    text-align: center;
+  }
+  .topics__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .topics__list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
