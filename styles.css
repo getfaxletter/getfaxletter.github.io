@@ -600,7 +600,7 @@ main[id] {
 
 /* ---------- hero ---------- */
 .hero {
-  padding-top: clamp(28px, 4vw, 56px);
+  padding-top: clamp(40px, 6vw, 84px);
   padding-bottom: clamp(24px, 2.6vw, 40px);
   padding-inline: var(--pad);
   max-width: var(--max);
@@ -620,14 +620,6 @@ main[id] {
   line-height: 1.07;
   letter-spacing: -0.045em;
   font-weight: 800;
-}
-
-.hero__title em {
-  font-family: var(--latin-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.012em;
-  font-size: 1.04em;
 }
 
 .hero__title span {
@@ -1151,7 +1143,7 @@ html[lang="ko"] .sheet__line em {
 }
 
 .step h3 {
-  margin: 30px 0 10px;
+  margin: 20px 0 10px;
   font-size: clamp(17px, 1.5vw, 19px);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -1207,7 +1199,7 @@ html[lang="ko"] .sheet__line em {
 }
 
 .sheet__line {
-  margin: 14px 0 16px;
+  margin: 0 0 16px;
   font-size: clamp(23px, 2.3vw, 32px);
   line-height: 1.22;
   letter-spacing: -0.04em;
@@ -2767,7 +2759,7 @@ html[lang="ko"] .sheet__line em {
   }
 
   .hero {
-    padding-top: 22px;
+    padding-top: 34px;
   }
 
   .hero__title {
