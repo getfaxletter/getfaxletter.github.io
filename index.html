@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FAXLETTER — Start your morning with your favorite newsletter, on paper</title>
-<meta name="description" content="Every morning at 6:30, one A4 page of the reading you chose arrives at your fax line. No app, no login. Join the waitlist for the first editions.">
+<meta name="description" content="Every morning at 6:30, one A4 page of the reading you chose arrives at your fax line, your home printer or as a PDF. No app, no login. Join the waitlist for the first editions.">
 <meta property="og:title" content="FAXLETTER — Your newsletter, on paper">
-<meta property="og:description" content="Start your morning with your favorite newsletter, on paper. One A4 sheet at your fax line at 6:30 a.m.">
+<meta property="og:description" content="Start your morning with your favorite newsletter, on paper. One A4 sheet at 6:30 a.m. — fax line, home printer or PDF.">
 <meta name="theme-color" content="#FAF9F6">
 <meta property="og:url" content="https://getfaxletter.github.io/">
 <link rel="canonical" href="https://getfaxletter.github.io/">
@@ -14,12 +14,12 @@
 <meta property="og:image" content="https://getfaxletter.github.io/assets/images/fax-dot-hero-1536.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FAXLETTER — Your newsletter, on paper">
-<meta name="twitter:description" content="One A4 sheet at your fax line at 6:30 a.m., made from the topics you read. Pre-launch waitlist.">
+<meta name="twitter:description" content="One A4 sheet at 6:30 a.m. — fax line, home printer or PDF — made from the topics you read. Pre-launch waitlist.">
 <meta name="twitter:image" content="https://getfaxletter.github.io/assets/images/fax-dot-hero-1536.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2318181B'/%3E%3Cpath d='M10 8h13v4h-9v4h7v4h-7v5h-4z' fill='%23FAF9F6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fax-serif.css">
 <link rel="stylesheet" href="fonts/fax-mono.css">
-<link rel="stylesheet" href="styles.css?v=2026-12-06b">
+<link rel="stylesheet" href="styles.css?v=2026-12-08a">
 </head>
 <body>
 
@@ -82,24 +82,40 @@
         </h1>
 
         <p class="hero__lead">
-          It arrives on paper, not as a notification: one A4 page at your fax line at six thirty,
-          built from the topics you chose and printed from sources we can credit. Read it with coffee,
-          clip the lines worth keeping, and let the rest go.
+          It arrives on paper, not as a notification: one A4 page at six thirty, at your fax line,
+          on your home printer, or as a PDF. Built from the topics you chose and printed from sources
+          we can credit. Read it with coffee, clip the lines worth keeping, and let the rest go.
         </p>
 
+        <form class="hero-form" id="heroForm" novalidate>
+          <div class="hero-form__row">
+            <label class="sr-only" for="heroEmail">Email</label>
+            <input class="input" id="heroEmail" name="email" type="email" inputmode="email"
+              autocomplete="email" placeholder="you@example.com">
+            <button class="btn btn--dark" type="submit">Join the waitlist</button>
+          </div>
+          <p class="hero-form__note" id="heroNote">
+            Email only. No card, no charge — we write when the first editions are ready.
+          </p>
+          <p class="field__err" id="heroEmailErr" hidden>Please enter a valid email address.</p>
+          <p class="hero-form__done" id="heroDone" aria-live="polite" hidden>
+            You’re on the list. We’ll write when the first editions are ready.
+          </p>
+        </form>
+
         <div class="hero__price">
-          <p class="hero__price-label">Nothing is for sale yet. Before I build it, one question — what would you actually pay?</p>
-          <div class="price-pick" role="group" aria-label="What would you pay per month? Both buttons open the same waitlist.">
-            <a class="price-btn" href="#waitlist" data-price="$5–9" data-source="waitlist-5">
+          <p class="hero__price-label">What would you pay a month? Pick one — it stays with your email.</p>
+          <div class="price-pick" role="group" aria-label="What would you pay per month? Both buttons use the same waitlist">
+            <a class="price-btn" href="#heroForm" data-price="$5–9" data-source="waitlist-5">
               <span class="price-btn__row"><span class="price-btn__amt">$5</span><span class="price-btn__per">/mo</span></span>
               <span class="price-btn__tag">the small habit</span>
             </a>
-            <a class="price-btn" href="#waitlist" data-price="$15 or more" data-source="waitlist-15">
+            <a class="price-btn" href="#heroForm" data-price="$15 or more" data-source="waitlist-15">
               <span class="price-btn__row"><span class="price-btn__amt">$15</span><span class="price-btn__per">/mo</span></span>
               <span class="price-btn__tag">the luxury</span>
             </a>
           </div>
-          <p class="hero__price-note">Pick the one you’d actually pay — it’s saved with your email. No card, no charge.</p>
+          <p class="hero__price-note" id="heroPriceNote" aria-live="polite" hidden></p>
         </div>
 
         <div class="hero__actions">
@@ -108,8 +124,8 @@
 
         <dl class="hero__facts">
           <div><dt>Format</dt><dd>A4, one sheet</dd></div>
-          <div><dt>Arrives</dt><dd>06:30, by fax</dd></div>
-          <div><dt>Read</dt><dd>Under three minutes</dd></div>
+          <div><dt>Arrives</dt><dd>06:30, fax or printer</dd></div>
+          <div><dt>Also</dt><dd>PDF, if you print later</dd></div>
         </dl>
       </div>
 
@@ -176,7 +192,7 @@
       <header class="sec-head">
         <div class="sec-head__row">
           <h2 class="sec-title">Nothing<br>to open.</h2>
-          <p class="sec-lead">The first hour of the day without a screen.<br>Overnight, the day’s reading is cut to one page. At 6:30 it lands on your fax line, already waiting.</p>
+          <p class="sec-lead">The first hour of the day without a screen.<br>Overnight, the day’s reading is cut to one page. At 6:30 it lands on your fax line or printer, already waiting.</p>
         </div>
       </header>
 
@@ -221,7 +237,7 @@
 
       <p class="how__note">
         <svg class="ic ic--sm"><use href="#i-clock"/></svg>
-        The waitlist is open and needs no fax line. Pick the PDF plan if you have none — launch news goes out in the order people joined.
+        The waitlist is open and needs no fax line — a home printer or a PDF works too. Launch news goes out in the order people joined.
       </p>
     </div>
   </section>
@@ -343,7 +359,7 @@
         </p>
 
         <div class="price-pick price-pick--apply" role="group" aria-label="What would you pay per month?">
-          <p class="price-pick__label">What would you pay? Pick one — it fills in question 04 below.</p>
+          <p class="price-pick__label">What would you pay? Pick one — it stays with your email.</p>
           <div class="price-pick__row">
             <a class="price-btn price-btn--sm" href="#applyForm" data-price="$5–9" data-source="waitlist-5">
               <span class="price-btn__row"><span class="price-btn__amt">$5</span><span class="price-btn__per">/mo</span></span>
@@ -357,7 +373,6 @@
         </div>
 
         <ul class="apply__list">
-          <li><svg class="ic ic--sm"><use href="#i-check"/></svg><span>Choose your hour and the editions you want</span></li>
           <li><svg class="ic ic--sm"><use href="#i-check"/></svg><span>Hear the launch date and the price first</span></li>
           <li><svg class="ic ic--sm"><use href="#i-check"/></svg><span>Your answer on price is what we set it from</span></li>
         </ul>
@@ -368,100 +383,108 @@
       </div>
 
       <div class="apply__formwrap">
-        <form class="form" id="applyForm" novalidate>
+        <form class="form form--lite" id="applyForm" novalidate>
           <div class="form__head">
             <span class="form__no">Waitlist</span>
-            <span class="form__hint">about a minute</span>
+            <span class="form__hint">email only</span>
           </div>
 
-          <fieldset class="field">
-            <legend class="field__legend"><span class="field__no">01</span>When should it arrive?</legend>
-            <p class="field__help">Weekdays, in your time zone. 6:30 is the standard hour.</p>
-            <div class="chips" role="radiogroup" aria-label="Delivery time">
-              <label class="chip"><input type="radio" name="time" value="06:30" checked><span>06:30</span></label>
-              <label class="chip"><input type="radio" name="time" value="07:00"><span>07:00</span></label>
-              <label class="chip"><input type="radio" name="time" value="07:30"><span>07:30</span></label>
-              <label class="chip"><input type="radio" name="time" value="08:00"><span>08:00</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="field" id="editionField">
-            <legend class="field__legend"><span class="field__no">02</span>What do you read?</legend>
-            <p class="field__help">Choose up to three.</p>
-            <div class="chips chips--wrap" role="group" aria-label="Categories you read">
-              <label class="chip"><input type="checkbox" name="edition" value="Markets & tech"><span>Markets &amp; Tech</span></label>
-              <label class="chip"><input type="checkbox" name="edition" value="Everyday science"><span>Everyday Science &amp; Curiosity</span></label>
-              <label class="chip"><input type="checkbox" name="edition" value="Cities & culture"><span>Cities, Culture &amp; Travel</span></label>
-              <label class="chip"><input type="checkbox" name="edition" value="Arts & design"><span>Arts, Design &amp; Craft</span></label>
-              <label class="chip"><input type="checkbox" name="edition" value="Slow living"><span>Slow Living &amp; Weekend Essays</span></label>
-              <label class="chip"><input type="checkbox" name="edition" value="World briefs"><span>World Briefs</span></label>
-              <label class="chip"><input type="checkbox" name="edition" value="Sports & outdoors"><span>Sports &amp; Outdoors</span></label>
-              <label class="chip"><input type="checkbox" name="edition" value="Indie makers"><span>Indie Makers &amp; Work</span></label>
-            </div>
-            <input class="input input--sub" id="newsletters" name="newsletters" type="text"
-              placeholder="Which ones? (optional) — e.g. The Browser, Stratechery">
-            <p class="field__err" id="editionErr" hidden>Pick at least one category.</p>
-          </fieldset>
-
-          <fieldset class="field">
-            <legend class="field__legend"><span class="field__no">03</span>I’m joining as</legend>
-            <div class="options">
-              <label class="opt"><input type="radio" name="role" value="A reader" checked>
-                <span class="opt__body"><strong>A reader</strong><em>I want the newsletters I already read, on paper.</em></span><span class="opt__mark" aria-hidden="true"></span></label>
-              <label class="opt"><input type="radio" name="role" value="A writer or publisher">
-                <span class="opt__body"><strong>A writer or publisher</strong><em>I want a paper edition for my subscribers.</em></span><span class="opt__mark" aria-hidden="true"></span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="field">
-            <legend class="field__legend"><span class="field__no">04</span>What feels fair per month?</legend>
-            <p class="field__help">One page a day, by fax or PDF. Nothing has been set yet.</p>
-            <div class="options options--grid">
-              <label class="opt opt--sm"><input type="radio" name="price" value="Under $5"><span class="opt__body"><strong>Under $5</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
-              <label class="opt opt--sm"><input type="radio" name="price" value="$5–9"><span class="opt__body"><strong>$5–9</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
-              <label class="opt opt--sm"><input type="radio" name="price" value="$10–14"><span class="opt__body"><strong>$10–14</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
-              <label class="opt opt--sm"><input type="radio" name="price" value="$15 or more"><span class="opt__body"><strong>$15 or more</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
-              <label class="opt opt--sm opt--wide"><input type="radio" name="price" value="Not sure yet"><span class="opt__body"><strong>Not sure yet</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
-            </div>
-            <p class="field__help price-echo" id="priceEcho" aria-live="polite" hidden></p>
-          </fieldset>
-
-          <div class="field">
-            <label class="field__legend" for="email"><span class="field__no">05</span>Where do we write to you?</label>
+          <div class="field field--lead-in">
+            <label class="field__legend" for="email">Where do we write to you?</label>
             <p class="field__help">One email. We only use it for the launch.</p>
-            <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="emailHelp">
+            <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
             <p class="field__err" id="emailErr" hidden>Please enter a valid email address.</p>
-            <div class="field__split">
-              <label class="sr-only" for="country">Country</label>
-              <select class="input input--select" id="country" name="country">
-                <option>United States</option>
-                <option>Canada</option>
-                <option>United Kingdom</option>
-                <option>Ireland</option>
-                <option>Germany</option>
-                <option>Netherlands</option>
-                <option>Australia</option>
-                <option>New Zealand</option>
-                <option>Japan</option>
-                <option>South Korea</option>
-                <option>Other</option>
-              </select>
-              <label class="sr-only" for="name">Name, optional</label>
-              <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="First name (optional)">
-            </div>
           </div>
-
-          <label class="consent">
-            <input type="checkbox" id="consent" name="consent">
-            <span class="consent__box" aria-hidden="true"><svg class="ic ic--sm"><use href="#i-check"/></svg></span>
-            <span class="consent__text">Email me about the launch and my place on the list. <em>(required)</em></span>
-          </label>
-          <p class="field__err" id="consentErr" hidden>Please tick the box so we can write to you.</p>
 
           <button class="btn btn--dark btn--block" type="submit">Join the waitlist</button>
 
+          <p class="form__consent">
+            By joining you agree to hear from us about the launch and your place on the list.
+            No card, no charge.
+          </p>
+
+          <details class="more" id="moreFields">
+            <summary class="more__sum">Add hour, topics and price <span>optional</span></summary>
+
+            <div class="more__body">
+              <fieldset class="field">
+                <legend class="field__legend">When should it arrive?</legend>
+                <p class="field__help">Weekdays, in your time zone. 6:30 is the standard hour.</p>
+                <div class="chips" role="radiogroup" aria-label="Delivery time">
+                  <label class="chip"><input type="radio" name="time" value="06:30"><span>06:30</span></label>
+                  <label class="chip"><input type="radio" name="time" value="07:00"><span>07:00</span></label>
+                  <label class="chip"><input type="radio" name="time" value="07:30"><span>07:30</span></label>
+                  <label class="chip"><input type="radio" name="time" value="08:00"><span>08:00</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field" id="editionField">
+                <legend class="field__legend">What do you read?</legend>
+                <p class="field__help">Choose up to three.</p>
+                <div class="chips chips--wrap" role="group" aria-label="Categories you read">
+                  <label class="chip"><input type="checkbox" name="edition" value="Markets & tech"><span>Markets &amp; Tech</span></label>
+                  <label class="chip"><input type="checkbox" name="edition" value="Everyday science"><span>Everyday Science &amp; Curiosity</span></label>
+                  <label class="chip"><input type="checkbox" name="edition" value="Cities & culture"><span>Cities, Culture &amp; Travel</span></label>
+                  <label class="chip"><input type="checkbox" name="edition" value="Arts & design"><span>Arts, Design &amp; Craft</span></label>
+                  <label class="chip"><input type="checkbox" name="edition" value="Slow living"><span>Slow Living &amp; Weekend Essays</span></label>
+                  <label class="chip"><input type="checkbox" name="edition" value="World briefs"><span>World Briefs</span></label>
+                  <label class="chip"><input type="checkbox" name="edition" value="Sports & outdoors"><span>Sports &amp; Outdoors</span></label>
+                  <label class="chip"><input type="checkbox" name="edition" value="Indie makers"><span>Indie Makers &amp; Work</span></label>
+                </div>
+                <input class="input input--sub" id="newsletters" name="newsletters" type="text"
+                  placeholder="Which ones? (optional) — e.g. The Browser, Stratechery">
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">I’m joining as</legend>
+                <div class="options">
+                  <label class="opt"><input type="radio" name="role" value="A reader">
+                    <span class="opt__body"><strong>A reader</strong><em>I want the newsletters I already read, on paper.</em></span><span class="opt__mark" aria-hidden="true"></span></label>
+                  <label class="opt"><input type="radio" name="role" value="A writer or publisher">
+                    <span class="opt__body"><strong>A writer or publisher</strong><em>I want a paper edition for my subscribers.</em></span><span class="opt__mark" aria-hidden="true"></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">What feels fair per month?</legend>
+                <p class="field__help">One page a day, by fax, printer or PDF. Nothing has been set yet.</p>
+                <div class="options options--grid">
+                  <label class="opt opt--sm"><input type="radio" name="price" value="Under $5"><span class="opt__body"><strong>Under $5</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+                  <label class="opt opt--sm"><input type="radio" name="price" value="$5–9"><span class="opt__body"><strong>$5–9</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+                  <label class="opt opt--sm"><input type="radio" name="price" value="$10–14"><span class="opt__body"><strong>$10–14</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+                  <label class="opt opt--sm"><input type="radio" name="price" value="$15 or more"><span class="opt__body"><strong>$15 or more</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+                  <label class="opt opt--sm opt--wide"><input type="radio" name="price" value="Not sure yet"><span class="opt__body"><strong>Not sure yet</strong></span><span class="opt__mark" aria-hidden="true"></span></label>
+                </div>
+                <p class="field__help price-echo" id="priceEcho" aria-live="polite" hidden></p>
+              </fieldset>
+
+              <div class="field">
+                <p class="field__legend">Country and name</p>
+                <div class="field__split">
+                  <label class="sr-only" for="country">Country</label>
+                  <select class="input input--select" id="country" name="country">
+                    <option value="">Country (optional)</option>
+                    <option>United States</option>
+                    <option>Canada</option>
+                    <option>United Kingdom</option>
+                    <option>Ireland</option>
+                    <option>Germany</option>
+                    <option>Netherlands</option>
+                    <option>Australia</option>
+                    <option>New Zealand</option>
+                    <option>Japan</option>
+                    <option>South Korea</option>
+                    <option>Other</option>
+                  </select>
+                  <label class="sr-only" for="name">Name, optional</label>
+                  <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="First name (optional)">
+                </div>
+              </div>
+            </div>
+          </details>
+
           <p class="form__foot">
-            Pre-launch. No payment, no fax sent yet — we hold your email only to write when the first editions are ready.
+            Pre-launch. Nothing is sent yet — your email is held only for the launch note.
           </p>
         </form>
       </div>
@@ -582,7 +605,7 @@
   <div class="wrap foot__grid">
     <div class="foot__brand">
       <p class="foot__word">FAXLETTER</p>
-      <p class="foot__tag">Every morning, one A4 page at your fax line.</p>
+      <p class="foot__tag">Every morning, one A4 page at your fax line, printer or inbox.</p>
     </div>
     <nav class="foot__links" aria-label="Footer">
       <a href="#editions">Editions</a>
@@ -618,6 +641,6 @@
   </div>
 </div>
 
-<script src="app.js?v=2026-12-05c"></script>
+<script src="app.js?v=2026-12-08a"></script>
 </body>
 </html>

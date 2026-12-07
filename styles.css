@@ -627,11 +627,59 @@ main[id] {
 }
 
 .hero__lead {
-  margin: 0 0 30px;
+  margin: 0 0 26px;
   font-size: clamp(14px, 1.1vw, 15.5px);
   line-height: 1.85;
   color: #504d47;
   max-width: 44ch;
+}
+
+/* ---------- hero inline waitlist (email only) ---------- */
+.hero-form {
+  margin: 0 0 26px;
+  max-width: 480px;
+}
+
+.hero-form__row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.hero-form__row[hidden],
+.hero-form__note[hidden],
+.hero-form__done[hidden] {
+  display: none;
+}
+
+.hero-form__row .input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hero-form__row .btn {
+  flex: 0 0 auto;
+  padding-inline: 20px;
+}
+
+.hero-form__note {
+  margin: 9px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted-2);
+  letter-spacing: -0.005em;
+}
+
+.hero-form__done {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-left: 3px solid var(--green);
+  background: #fbfaf3;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .hero__actions {
@@ -2201,6 +2249,81 @@ html[lang="ko"] .sheet__line em {
   font-weight: 600;
 }
 
+/* ---------- light form: email first, the rest optional ---------- */
+.form--lite .form__head {
+  margin-bottom: 20px;
+}
+
+.field--lead-in {
+  margin-bottom: 4px;
+}
+
+.form__consent {
+  margin: 12px 2px 0;
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--muted-2);
+  letter-spacing: 0;
+}
+
+.more {
+  margin: 22px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.more__sum {
+  display: grid;
+  grid-template-columns: 1fr auto 12px;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 2px 14px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.more__sum::-webkit-details-marker {
+  display: none;
+}
+
+.more__sum::after {
+  content: "+";
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--muted-2);
+  text-align: right;
+}
+
+.more[open] .more__sum::after {
+  content: "—";
+}
+
+.more__sum span {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.more__sum:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.more__body {
+  padding: 6px 0 2px;
+}
+
+.more__body .field:last-child {
+  margin-bottom: 4px;
+}
+
 /* ---------- partner ---------- */
 .partner {
   background: var(--ink);
@@ -2776,6 +2899,20 @@ html[lang="ko"] .sheet__line em {
 
   .hero__lead br {
     display: none;
+  }
+
+  .hero-form {
+    margin-bottom: 22px;
+  }
+
+  .hero-form__row {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .hero-form__row .btn {
+    width: 100%;
+    min-height: 50px;
   }
 
   .hero__actions .btn {

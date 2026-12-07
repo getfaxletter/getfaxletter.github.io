@@ -104,7 +104,6 @@ if (!reduce && "IntersectionObserver" in window) {
 const editionField = $("#editionField");
 const editionHelp = editionField ? $(".field__help", editionField) : null;
 const editionHelpDefault = editionHelp ? editionHelp.textContent : "";
-const editionErr = $("#editionErr");
 
 if (editionField) {
   editionField.addEventListener("change", (e) => {
@@ -120,9 +119,7 @@ if (editionField) {
           editionHelp.style.color = "";
         }, 2600);
       }
-      return;
     }
-    if (picked.length) editionErr.hidden = true;
   });
 }
 
@@ -259,11 +256,13 @@ async function sendToGoogleForm(entries, data) {
 
 /* ---------------- waitlist ---------------- */
 const applyForm = $("#applyForm");
+const moreFields = $("#moreFields");
 
 /* price pick: $5 / $15 buttons choose the price band and tag the source */
 let waitlistSource = "waitlist";
 const priceBtns = $$(".price-btn");
 const priceEcho = $("#priceEcho");
+const heroPriceNote = $("#heroPriceNote");
 const PRICE_LABEL = { "$5–9": "$5 / mo", "$15 or more": "$15 / mo" };
 
 function paintPriceChoice(source) {
@@ -275,84 +274,85 @@ function paintPriceChoice(source) {
   });
 }
 
-if (applyForm && priceBtns.length) {
+if (priceBtns.length) {
   priceBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const value = btn.dataset.price;
-      const radio = $$('input[name="price"]', applyForm).find((r) => r.value === value);
+      const radio = applyForm
+        ? $$('input[name="price"]', applyForm).find((r) => r.value === value)
+        : null;
       if (radio) radio.checked = true;
       waitlistSource = btn.dataset.source || "waitlist";
       paintPriceChoice(waitlistSource);
+
+      const label = PRICE_LABEL[value] || value;
       if (priceEcho) {
         priceEcho.hidden = false;
-        priceEcho.textContent = `You picked ${
-          PRICE_LABEL[value] || value
-        } — question 04 is filled in. Nothing is charged.`;
+        priceEcho.textContent = `You picked ${label}. It goes with your email.`;
+      }
+      if (heroPriceNote) {
+        heroPriceNote.hidden = false;
+        heroPriceNote.textContent = `You picked ${label} — it goes with your email.`;
+      }
+
+      /* the price radios live in the optional block; open it so the pick is visible */
+      if (btn.closest(".price-pick--apply") && moreFields && !moreFields.open) {
+        moreFields.open = true;
       }
     });
   });
 
-  applyForm.addEventListener("change", (e) => {
-    if (e.target.name !== "price" || !priceEcho || priceEcho.hidden) return;
-    priceEcho.textContent = `Saved as “${e.target.value}”. Nothing is charged.`;
-  });
+  if (applyForm) {
+    applyForm.addEventListener("change", (e) => {
+      if (e.target.name !== "price" || !priceEcho || priceEcho.hidden) return;
+      priceEcho.textContent = `Saved as “${e.target.value}”. It goes with your email.`;
+    });
+  }
+}
+
+/* Everything past the email is optional: read whatever is filled, send only that. */
+function readOptionalFields() {
+  if (!applyForm) return {};
+  const checked = (name) => $(`input[name="${name}"]:checked`, applyForm);
+  const time = checked("time");
+  const role = checked("role");
+  const price = checked("price");
+  return {
+    time: time ? time.value : "",
+    editions: $$('input[name="edition"]:checked', applyForm).map((i) => i.value),
+    newsletters: $("#newsletters", applyForm).value.trim(),
+    role: role ? role.value : "",
+    price: price ? price.value : "",
+    country: $("#country", applyForm).value,
+    name: $("#name", applyForm).value.trim(),
+  };
 }
 
 if (applyForm) {
-  const email = $("#email");
-  const emailErr = $("#emailErr");
-  const consent = $("#consent");
-  const consentErr = $("#consentErr");
+  const email = $("#email", applyForm);
+  const emailErr = $("#emailErr", applyForm);
 
   email.addEventListener("input", () => {
     email.removeAttribute("aria-invalid");
     emailErr.hidden = true;
   });
-  consent.addEventListener("change", () => {
-    if (consent.checked) consentErr.hidden = true;
-  });
 
   applyForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const editions = $$('input[name="edition"]:checked', applyForm).map((i) => i.value);
-    let ok = true;
-
-    if (!editions.length) {
-      editionErr.hidden = false;
-      ok = false;
-    } else {
-      editionErr.hidden = true;
-    }
-
     if (!EMAIL_RE.test(email.value.trim())) {
       emailErr.hidden = false;
       email.setAttribute("aria-invalid", "true");
-      ok = false;
-    }
-
-    if (!consent.checked) {
-      consentErr.hidden = false;
-      ok = false;
-    }
-
-    if (!ok) {
-      const firstErr = applyForm.querySelector('[aria-invalid="true"], .field__err:not([hidden])');
-      if (firstErr) firstErr.scrollIntoView({ block: "center", behavior: "smooth" });
+      email.scrollIntoView({ block: "center", behavior: "smooth" });
+      email.focus({ preventScroll: true });
       return;
     }
+    emailErr.hidden = true;
 
-    const priceEl = $('input[name="price"]:checked', applyForm);
-
+    const optional = readOptionalFields();
     const data = {
-      time: $('input[name="time"]:checked', applyForm).value,
-      editions,
-      newsletters: $("#newsletters").value.trim(),
-      role: $('input[name="role"]:checked', applyForm).value,
-      price: priceEl ? priceEl.value : "",
+      ...optional,
       email: email.value.trim(),
-      country: $("#country").value,
-      name: $("#name").value.trim(),
       consent: "Yes",
       source: waitlistSource,
       submittedAt: new Date().toISOString(),
@@ -372,19 +372,19 @@ if (applyForm) {
     btn.disabled = false;
     btn.innerHTML = btnHTML;
 
+    const rows = [["Email", data.email]];
+    if (data.price) rows.push(["Price", data.price]);
+    if (data.time) rows.push(["Delivery", `${data.time}, weekdays`]);
+    if (data.editions.length) rows.push(["Reading", data.editions.join(" · ")]);
+    if (data.newsletters) rows.push(["Newsletters", data.newsletters]);
+    if (data.role) rows.push(["Joining as", data.role]);
+    if (data.country) rows.push(["Country", data.country]);
+    if (data.name) rows.push(["Name", data.name]);
+
     openModal({
       kicker: "Waitlist",
       title: "Here’s what we saved.",
-      rows: [
-        ["Delivery", `${data.time}, weekdays`],
-        ["Reading", data.editions.join(" · ")],
-        ["Newsletters", data.newsletters || "—"],
-        ["Joining as", data.role],
-        ["Price", data.price],
-        ["Email", data.email],
-        ["Country", data.country],
-        ["Name", data.name || "—"],
-      ],
+      rows,
       note: delivered
         ? "You’re on the list. We’ll write when the first editions are ready."
         : saved
@@ -393,10 +393,74 @@ if (applyForm) {
     });
 
     applyForm.reset();
-    editionErr.hidden = true;
+    if (moreFields) moreFields.open = false;
     waitlistSource = "waitlist";
     paintPriceChoice(waitlistSource);
     if (priceEcho) priceEcho.hidden = true;
+  });
+}
+
+/* ---------------- hero inline form: email only ---------------- */
+const heroForm = $("#heroForm");
+
+if (heroForm) {
+  const heroEmail = $("#heroEmail", heroForm);
+  const heroEmailErr = $("#heroEmailErr", heroForm);
+  const heroDone = $("#heroDone", heroForm);
+
+  heroEmail.addEventListener("input", () => {
+    heroEmail.removeAttribute("aria-invalid");
+    heroEmailErr.hidden = true;
+  });
+
+  heroForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (!EMAIL_RE.test(heroEmail.value.trim())) {
+      heroEmailErr.hidden = false;
+      heroEmail.setAttribute("aria-invalid", "true");
+      heroEmail.focus();
+      return;
+    }
+    heroEmailErr.hidden = true;
+
+    const priceEl = applyForm ? $('input[name="price"]:checked', applyForm) : null;
+    const data = {
+      email: heroEmail.value.trim(),
+      price: priceEl ? priceEl.value : "",
+      consent: "Yes",
+      source: waitlistSource === "waitlist" ? "hero" : waitlistSource,
+      submittedAt: new Date().toISOString(),
+    };
+
+    const btn = $('button[type="submit"]', heroForm);
+    const btnText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Saving…";
+
+    let delivered = false;
+    if (CONFIG.mode === "googleForm") {
+      delivered = await sendToGoogleForm(CONFIG.googleForm.entries, data);
+    }
+    const saved = store(CONFIG.storageKey, data);
+
+    btn.disabled = false;
+    btn.textContent = btnText;
+
+    if (!delivered && !saved) {
+      heroEmailErr.hidden = false;
+      heroEmailErr.textContent = "Something blocked the form. Please try again.";
+      return;
+    }
+
+    $(".hero-form__row", heroForm).hidden = true;
+    $(".hero-form__note", heroForm).hidden = true;
+    const priceBlock = heroForm.parentElement.querySelector(".hero__price");
+    if (priceBlock) priceBlock.hidden = true;
+    heroDone.hidden = false;
+    heroDone.textContent = delivered
+      ? "You’re on the list. We’ll write when the first editions are ready."
+      : "Your browser kept a copy, but the list didn’t take it just now. Please try again in a moment.";
   });
 }
 
